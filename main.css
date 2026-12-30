@@ -1,5 +1,5 @@
-@font-face{font-family:Round;src:url(fonts/nunito-600.ttf);font-weight:400 699}
-@font-face{font-family:Round;src:url(fonts/nunito-900.ttf);font-weight:700 1000}
+@font-face{font-family:Round;font-display:swap;src:url(fonts/nunito-600.ttf);font-weight:400 699}
+@font-face{font-family:Round;font-display:swap;src:url(fonts/nunito-900.ttf);font-weight:700 1000}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;--orange:#ff713d;--black:#101011}
