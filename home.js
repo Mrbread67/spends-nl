@@ -15,8 +15,7 @@ function play(){
   const start=performance.now(), example=examples[method], duration=[2050,920,1120][method];
   const result=$('#result'), state=$('#state'), phrase=$('#phrase');
   result.replaceChildren();
-  stage.classList.remove('listening','thinking','matched','logged');
-  if(!method) stage.classList.add('listening');
+  stage.classList.remove('thinking','matched','logged');
   state.textContent=['Listening','Apple Pay','Description'][method];
   function animate(now){
     const t=reduce?duration:Math.min(duration,now-start);
@@ -33,7 +32,7 @@ function play(){
           const peak=Math.exp(-((j-wave)**2)*1.3);
           ctx.fillStyle=peak>.35?'rgba(255,123,59,'+(.55+.45*peak)+')':'rgba(224,225,230,'+(.16+.27*envelope)+')';
           ctx.beginPath();
-          ctx.arc(460+(x-.5)*800*(1-.83*think),90+j*13*(1-.67*think),3.7+peak*2,0,Math.PI*2);
+          ctx.arc(460+(x-.5)*800*(1-.83*think),90+j*13*(1-.67*think),(3.7+peak*2)*(1-.69*think),0,Math.PI*2);
           ctx.fill();
         }
       }
@@ -49,7 +48,7 @@ function play(){
     const count=Math.ceil(example[2].length*Math.min(1,progress*1.6));
     phrase.textContent=method===1?example[2]:example[2].slice(0,count);
     if(progress<1){frame=requestAnimationFrame(animate);return}
-    stage.classList.remove('thinking','listening');
+    stage.classList.remove('thinking');
     state.textContent=['Recognised','Payment received','Description'][method];
     if(!method){
       ctx.clearRect(0,0,920,180);

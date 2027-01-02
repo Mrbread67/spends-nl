@@ -352,9 +352,9 @@ html[data-view=E] .hero .cut .phone{transform:translate3d(3.2%,21%,0) perspectiv
 html[data-view=E] #pin .hero .cut .phone{height:min(125.58%,67.6vw)}
 #pin .hero .cut{height:min(97%,57vw)}
 
-#pin .hero h1{width:100%;font-size:min(5.1vw,10vh);letter-spacing:-.06em}
+#pin .hero h1{width:100%;font-size:clamp(5.85vw, calc(7.7vw - 3vh), 7.1vw);letter-spacing:-.06em}
 
-#pin .hero h1 span{width:calc(50% - min(22vh,14.4vw) - 3.2vw);text-align:right}
+#pin .hero h1 span{width:calc(50% - min(22vh,14.4vw) - 2.8vw);text-align:right}
 
 #pin .hero h1 span+span{text-align:left}
 
@@ -365,7 +365,7 @@ html[data-view=E] #pin .hero .cut .phone{height:min(125.58%,67.6vw)}
 @media(max-width:850px){
 #pin nav .row{gap:10px}
 
-#pin .hero h1{font-size:min(8.1vw,56px);letter-spacing:-.06em;margin:15px auto 28px}
+#pin .hero h1{font-size:min(9.25vw,64px);letter-spacing:-.06em;margin:15px auto 28px}
 
 #pin .tag{text-wrap:balance;max-width:430px;margin:0 auto;font-size:18px;padding:24px 20px}
 
@@ -402,11 +402,9 @@ html[data-view=E] .hero .cut .phone{transform:translate3d(3.4%,20.3%,0) perspect
 .last{background:#ff743e}
 .money svg{width:.42em;height:.42em;margin-right:.13em;vertical-align:.14em}
 .stage{position:relative;isolation:isolate}
-.stage:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 105%,#ffb97999,transparent 58%);opacity:0}
 .island{transition:transform .48s cubic-bezier(.2,.8,.2,1), border-radius .4s}
 .thinking .island{border-radius:100px;transform:scale(.76)}
 #result .ticket{position:relative;overflow:hidden}
-#result .ticket:before{position:absolute;inset:0;content:'';background:linear-gradient(107deg,#ff723e,#ffb536,#ffe7c0,#ff886b);pointer-events:none}
 #sharing .profiles span{background:#171719;color:white}
 #sharing .profiles span:nth-child(2){background:#ffba28;color:#111;z-index:1}
 #sharing .profiles span:last-child{background:#e2e2e7;color:#111}
@@ -465,10 +463,8 @@ html[data-view=E] .hero .cut .phone{transform:translate3d(3.4%,20.3%,0) perspect
  @keyframes nod{0%,53%,100%{transform:none}69%,78%{transform:rotate(-4deg)}}
  @keyframes blink{0%,82%{transform:scale(.676,2.04);rx:100%}100%{transform:none}}
  @keyframes pulse{0%,59%,100%{transform:none}71.4%{transform:scale(1.06)}}
- .stage.listening:before{animation:warm 1.8s both}
- @keyframes warm{45%{opacity:1}100%{opacity:0;transform:translateY(-60%)}}
- #result .ticket:before{animation:aurora .72s both}
- @keyframes aurora{0%{opacity:0}32%{opacity:1}100%{opacity:0;transform:translateX(40%)}}
+ #result .ticket{animation:ticket-in .38s cubic-bezier(.2,.8,.2,1) both}
+ @keyframes ticket-in{from{opacity:0;transform:scale(.985)}}
  #result .emoji{animation:found .53s .12s both}
  @keyframes found{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12)}100%{transform:none;opacity:1}}
  #applepay .art.in .ticket{animation:appear .56s .48s both}
@@ -478,7 +474,6 @@ html[data-view=E] .hero .cut .phone{transform:translate3d(3.4%,20.3%,0) perspect
  .ledger.in .ticket:nth-child(3){animation-delay:.4s}
  .ledger.in .ticket:last-child{animation-delay:.55s}
 }
-@media(prefers-reduced-motion:reduce){#result .ticket:before{display:none}}
 .island{position:relative}
 #recognized{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px}
 #recognized span{font-size:clamp(28px,3vw,42px);position:absolute;left:50%;transform:translateX(-50%)}
