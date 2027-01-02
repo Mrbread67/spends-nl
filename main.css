@@ -352,11 +352,11 @@ html[data-view=E] .hero .cut .phone{transform:translate3d(3.2%,21%,0) perspectiv
 html[data-view=E] #pin .hero .cut .phone{height:min(125.58%,67.6vw)}
 #pin .hero .cut{height:min(97%,57vw)}
 
-#pin .hero h1{width:100%;font-size:clamp(5.85vw, calc(7.7vw - 3vh), 7.1vw);letter-spacing:-.06em}
+#pin .hero h1{width:100%;font-size:var(--headline-size,6vw);letter-spacing:-.06em}
 
-#pin .hero h1 span{width:calc(50% - min(22vh,14.4vw) - 2.8vw);text-align:right}
+#pin .hero h1 span{width:var(--left-room,34vw);text-align:right}
 
-#pin .hero h1 span+span{text-align:left}
+#pin .hero h1 span+span{width:var(--right-room,34vw);text-align:left}
 
 #pin .tag{font-size:clamp(18px,1.5vw,25px);padding:28px 15px 32px}
 

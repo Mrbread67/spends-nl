@@ -123,3 +123,28 @@ if(!reduce){
  const io=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('in');e.target.classList.remove('wait');io.unobserve(e.target)}},{threshold:.26});
  document.querySelectorAll('.scene>div,.box,.questions>div,.questions h2,.last,.bars,.art,.profiles').forEach(e=>{e.classList.add(e.matches('.bars,.art,.profiles')?'wait':'rise');io.observe(e)})
 }
+
+// Align the headline with the projected edges of the angled phone.
+const hero = $('#pin .hero');
+const headline = hero.querySelector('h1');
+const shell = hero.querySelector('.shell');
+const face = hero.querySelector('.face');
+function fitHeadline(){
+  if(!matchMedia('(min-width:851px)').matches) return;
+  const bounds = hero.getBoundingClientRect();
+  const gap = Math.max(3, bounds.width * .003);
+  const left = shell.getBoundingClientRect().left - bounds.left - gap;
+  const right = bounds.right - face.getBoundingClientRect().right - gap;
+  // Measure the actual typeface, including the fallback during font loading.
+  const range = document.createRange();
+  range.selectNodeContents(headline.firstElementChild);
+  const em = parseFloat(getComputedStyle(headline).fontSize);
+  const measure = [...range.getClientRects()].reduce((sum,r)=>sum+r.width,0);
+  if(!measure) return;
+  const size = Math.min(196, (left - bounds.width * .027) * em / measure);
+  headline.style.setProperty('--left-room',left+'px');
+  headline.style.setProperty('--right-room',right+'px');
+  headline.style.setProperty('--headline-size',size+'px');
+}
+new ResizeObserver(fitHeadline).observe(hero);
+document.fonts.ready.then(fitHeadline);
