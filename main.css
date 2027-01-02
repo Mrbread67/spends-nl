@@ -352,7 +352,7 @@ html[data-view=E] .hero .cut .phone{transform:translate3d(3.2%,21%,0) perspectiv
 html[data-view=E] #pin .hero .cut .phone{height:min(125.58%,67.6vw)}
 #pin .hero .cut{height:min(97%,57vw)}
 
-#pin .hero h1{width:100%;font-size:min(7vw,13.4vh);letter-spacing:-.06em}
+#pin .hero h1{width:100%;font-size:min(5.1vw,10vh);letter-spacing:-.06em}
 
 #pin .hero h1 span{width:calc(50% - min(22vh,14.4vw) - 3.2vw);text-align:right}
 
@@ -365,7 +365,7 @@ html[data-view=E] #pin .hero .cut .phone{height:min(125.58%,67.6vw)}
 @media(max-width:850px){
 #pin nav .row{gap:10px}
 
-#pin .hero h1{font-size:min(11vw,62px);letter-spacing:-.06em;margin:15px auto 28px}
+#pin .hero h1{font-size:min(8.1vw,56px);letter-spacing:-.06em;margin:15px auto 28px}
 
 #pin .tag{text-wrap:balance;max-width:430px;margin:0 auto;font-size:18px;padding:24px 20px}
 
