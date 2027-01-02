@@ -393,6 +393,7 @@ html[data-view=E] .hero .cut .phone{transform:translate3d(3.4%,20.3%,0) perspect
 
 /* The same face in both themes. */
 .logo{display:inline-flex;align-items:center}
+.wordmark-plus{width:.27025em;height:.27025em;margin-left:.088em;vertical-align:baseline;position:relative;bottom:-.042125em}
 .logo .wink{width:1.04em;margin-right:.24em}
 .wink{display:block;transform-origin:center}
 .wink .eye,.wink .spark{transform-box:fill-box;transform-origin:center}

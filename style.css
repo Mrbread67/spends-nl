@@ -10,8 +10,9 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .wrap{max-width:var(--maxw);margin:0 auto;padding:2.5rem 1.25rem 4rem}
 header.site{display:flex;align-items:center;gap:.5rem;margin-bottom:2.5rem}
 header.site a{display:flex;align-items:center;gap:.15rem;text-decoration:none;color:var(--ink)}
-.logo{font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
-.dot{color:var(--accent);font-weight:800;font-size:1.35rem}
+@font-face{font-family:Round;font-display:swap;src:url(fonts/nunito-900.ttf);font-weight:900}
+.logo{font:900 1.35rem/1.02 Round,system-ui;letter-spacing:-.065em}
+.wordmark-plus{width:.27025em;height:.27025em;margin-left:.088em;vertical-align:baseline;position:relative;bottom:-.042125em}
 h1{font-size:2rem;line-height:1.2;letter-spacing:-.02em;margin:0 0 .5rem;font-weight:800}
 h2{font-size:1.15rem;letter-spacing:-.01em;margin:2.25rem 0 .6rem;font-weight:700}
 h3{font-size:1rem;margin:1.5rem 0 .4rem;color:var(--ink);font-weight:700}
