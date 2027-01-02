@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#100D0C"/><text x="30" y="45" font-family="Urbanist, system-ui, sans-serif" font-size="38" font-weight="800" fill="#FFF8F4" text-anchor="middle">s</text><circle cx="47" cy="43" r="5" fill="#FF7F50"/></svg>
+<svg class="wink" viewBox="0 0 1024 1024" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<rect width="1024" height="1024" rx="230" fill="#ffba28"/>
+<rect class="eye" x="218" y="315" width="290" height="96" rx="48" fill="#111113"/>
+<path d="M301.988 579.98 A250 250 0 0 0 726.012 579.98" fill="none" stroke="#111113" stroke-width="96" stroke-linecap="round"/>
+<g transform="translate(704 363)"><path class="spark" d="M0 -112 C19 -112 34 -98 34 -78 L35 -52 Q35 -35 52 -35 L78 -34 C98 -34 112 -19 112 0 C112 19 98 34 78 34 L52 35 Q35 35 35 52 L34 78 C34 98 19 112 0 112 C-19 112 -34 98 -34 78 L-35 52 Q-35 35 -52 35 L-78 34 C-98 34 -112 19 -112 0 C-112 -19 -98 -34 -78 -34 L-52 -35 Q-35 -35 -35 -52 L-34 -78 C-34 -98 -19 -112 0 -112Z" fill="#e83908"/></g>
+</svg>

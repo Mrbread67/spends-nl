@@ -3,24 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spends | Spend it. Say it.</title>
-<meta name="description" content="Tell Spends what you spent. See what’s left this month. Track expenses with voice, Apple Pay and shared lists on iPhone.">
+<title>Spends: budget &amp; finances | your money. in a wink.</title>
+<meta name="description" content="Track spending by voice, with Apple Pay or by hand. See what’s left this month. Share lists on iPhone.">
 <link rel="canonical" href="https://spends.nl/">
 <meta name="theme-color" content="#101011">
-<meta property="og:title" content="Spends | Spend it. Say it.">
-<meta property="og:description" content="Tell Spends what you spent. See what’s left this month.">
+<meta property="og:title" content="Spends: budget &amp; finances | your money. in a wink.">
+<meta property="og:description" content="Track spending by voice, with Apple Pay or by hand. See what’s left this month.">
 <meta property="og:url" content="https://spends.nl/">
-<meta property="og:image" content="https://spends.nl/img/home-dashboard.png">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://spends.nl/img/spends-share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg?v=41" type="image/svg+xml">
 <link rel="preload" as="image" href="img/home-dashboard.png">
-<link rel="stylesheet" href="main.css?v=34">
-<script src="home.js?v=2" defer></script>
+<link rel="stylesheet" href="main.css?v=41">
+<script src="home.js?v=41" defer></script>
 </head>
 <body>
 <div class="night" id="pin">
 <nav>
-<a class="logo" href="#home">spends<em>.</em>
+<a class="logo" href="#pin"><svg class="wink" viewBox="0 0 1024 1024" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<rect width="1024" height="1024" rx="230" fill="#ffba28"/>
+<rect class="eye" x="218" y="315" width="290" height="96" rx="48" fill="#111113"/>
+<path d="M301.988 579.98 A250 250 0 0 0 726.012 579.98" fill="none" stroke="#111113" stroke-width="96" stroke-linecap="round"/>
+<g transform="translate(704 363)"><path class="spark" d="M0 -112 C19 -112 34 -98 34 -78 L35 -52 Q35 -35 52 -35 L78 -34 C98 -34 112 -19 112 0 C112 19 98 34 78 34 L52 35 Q35 35 35 52 L34 78 C34 98 19 112 0 112 C-19 112 -34 98 -34 78 L-35 52 Q-35 35 -52 35 L-78 34 C-98 34 -112 19 -112 0 C-112 -19 -98 -34 -78 -34 L-52 -35 Q-35 -35 -35 -52 L-34 -78 C-34 -98 -19 -112 0 -112Z" fill="#e83908"/></g>
+</svg>spends<em>.</em>
 </a>
 <div class="row">
 <a href="#voice">How it works</a>
@@ -30,12 +35,12 @@
 <path d="M21 13A9 9 0 1111 3a7.5 7.5 0 0010 10Z"/>
 </svg>
 </button>
-<a class="btn hot" href="mailto:hello@spends.nl?subject=Spends%20waitlist">Join the waitlist ↗</a>
+<a class="btn hot" href="mailto:hello@spends.nl?subject=Spends%20waitlist&amp;body=Please%20let%20me%20know%20when%20Spends%20is%20available%20on%20iPhone.">Join the waitlist ↗</a>
 </div>
 </nav>
 <section id="home" class="hero">
 <h1>
-<span>Spend it.</span> <span>Say it.</span>
+<span>your money.</span> <span>in a wink.</span>
 </h1>
 <div class="cut">
 <div class="phone">
@@ -153,6 +158,8 @@
 </i>
 <img id="screen" src="img/home-dashboard.png" alt="Spends dashboard showing €2,204.01 left this month and spending across five categories">
 <svg aria-hidden="true" class="chartPreview" viewBox="0 0 440 956" preserveAspectRatio="none">
+<circle cx="86" cy="182" r="14" fill="#b4dd4c"/>
+<path transform="translate(86 182) scale(.076)" fill="#33450f" d="M0 -112 C19 -112 34 -98 34 -78 L35 -52 Q35 -35 52 -35 L78 -34 C98 -34 112 -19 112 0 C112 19 98 34 78 34 L52 35 Q35 35 35 52 L34 78 C34 98 19 112 0 112 C-19 112 -34 98 -34 78 L-35 52 Q-35 35 -52 35 L-78 34 C-98 34 -112 19 -112 0 C-112 -19 -98 -34 -78 -34 L-52 -35 Q-35 -35 -35 -52 L-34 -78 C-34 -98 -19 -112 0 -112Z"/>
 <rect x="102" y="305" width="78" height="220" fill="var(--paper)"/>
 <rect x="104" y="308" width="74" height="215" rx="15" fill="var(--neutral)"/>
 <text class="symbol" x="141" y="488">🛍️</text>
@@ -165,27 +172,28 @@
 </div>
 </div>
 </section>
-<div class="tag">Tell Spends what you spent. See what’s left this month.</div>
+<div class="tag">Track spending by voice, with Apple Pay or by hand. See what’s left this month.</div>
 </div>
 <main>
 <section class="scene wrap" id="voice">
 <div>
 <div class="eyebrow">Add a spend</div>
 <h2 id="line">Just say it.</h2>
-<p id="desc">Say the amount and what it was for. Spends picks a category and lets you check it before you save.</p>
-<div class="tabs" role="group" aria-label="Entry method">
+<p id="desc">Say what you bought and how much it cost. Spends finds the category. You can check it before saving.</p>
+<div class="tabs methods" role="group" aria-label="Entry method">
 <button aria-pressed="true">Voice</button>
 <button aria-pressed="false">Apple Pay</button>
 <button aria-pressed="false">Type it in</button>
 </div>
-<button class="play" onclick="play()">
+<button class="play">
 <i>▶</i> Replay example</button>
 </div>
-<div class="stage">
+<div class="stage" aria-label="Sample entry" role="group">
 <div class="island">
 <small id="state">Try saying</small>
 <canvas width="920" height="180" aria-hidden="true">
 </canvas>
+<span id="recognized" aria-hidden="true"></span>
 <strong id="phrase">“Coffee at Bean Room for €4.50”</strong>
 </div>
 <div id="result" aria-live="polite">
@@ -195,7 +203,7 @@
 <section class="scene stats wrap">
 <div class="graph">
 <span class="sub">Left this month</span>
-<div class="money">€ 2.204<span>,01</span>
+<div class="money"><svg width="32" height="32" viewBox="-185 -185 370 370" aria-hidden="true"><circle r="185" fill="#b4dd4c"/><path d="M0 -112 C19 -112 34 -98 34 -78 L35 -52 Q35 -35 52 -35 L78 -34 C98 -34 112 -19 112 0 C112 19 98 34 78 34 L52 35 Q35 35 35 52 L34 78 C34 98 19 112 0 112 C-19 112 -34 98 -34 78 L-35 52 Q-35 35 -52 35 L-78 34 C-98 34 -112 19 -112 0 C-112 -19 -98 -34 -78 -34 L-52 -35 Q-35 -35 -35 -52 L-34 -78 C-34 -98 -19 -112 0 -112Z" fill="#33450f"/></svg>2.204<span>,01 €</span>
 </div>
 <div class="bars">
 </div>
@@ -204,8 +212,8 @@
 </div>
 <div>
 <div class="eyebrow">Your month</div>
-<h2>Where did<br>it all go?</h2>
-<p>Each bar grows as you spend. Set a budget to give it a colour, then tap it to see how much you’ve got left.</p>
+<h2>Know where<br>it goes.</h2>
+<p>Watch each bar grow as you spend. Tap a category to see how much you’ve spent or how much room you have left.</p>
 <b>Try a category ←</b>
 </div>
 </section>
@@ -213,12 +221,12 @@
 <section class="split wrap">
 <article class="box" id="applepay">
 <div class="eyebrow">Apple Pay</div>
-<h2>You tap.<br>Spends logs it.</h2>
+<h2>You tap.<br>We track.</h2>
 <p>Spends logs your Apple Pay purchases and sorts them by category. You can change a category anytime.</p>
 <div class="art">
 <div class="card">
 <span>••••　0420</span>
-<span>)))</span>
+<svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8 16q3 4 0 8M14 12q6 8 0 16M20 8q9 12 0 24M26 4q12 16 0 32"/></svg>
 </div>
 <div class="ticket">
 <span class="emoji">🛒</span>
@@ -230,8 +238,8 @@
 </article>
 <article class="box" id="sharing">
 <div class="eyebrow">Shared lists</div>
-<h2>Our groceries.<br>My coffee.</h2>
-<p>Share a list with your partner or housemates. Everyone sees what’s added to Home. Your personal list stays yours.</p>
+<h2>Better<br>together.</h2>
+<p>Share groceries with your housemates. Keep your coffee runs to yourself. You choose which list each spend goes into.</p>
 <div class="art">
 <div class="profiles">
 <span>S</span>
@@ -254,6 +262,35 @@
 </article>
 </section>
 </div>
+<section class="scene wrap" id="subscriptions">
+<div><div class="eyebrow">Subscriptions</div>
+<h2>No more<br>surprises.</h2>
+<p>See what renews next. Compare the monthly cost with what you’ll pay over a year.</p>
+<div class="tabs periods" role="group" aria-label="View subscription costs">
+<button aria-pressed="true">Monthly</button><button aria-pressed="false">Yearly</button>
+</div></div>
+<div class="ledger" aria-live="polite">
+<div class="sum"><small>Subscriptions per <span id="period">month</span></small><strong id="grand">€36</strong></div>
+<div class="ticket" data-cost="12"><span class="emoji">🎧</span><div>Music<small>Renews 3 May</small></div><b>€12</b></div>
+<div class="ticket" data-cost="20"><span class="emoji">🏋️</span><div>Gym<small>Renews 8 May</small></div><b>€20</b></div>
+<div class="ticket" data-cost="4"><span class="emoji">☁️</span><div>Cloud storage<small>Renews 14 May</small></div><b>€4</b></div>
+</div>
+</section>
+<section class="scene wrap" id="plan">
+<div class="planner">
+<small>Left to plan this month</small>
+<output class="money" for="goal" id="left">€450</output>
+<div class="allocation" aria-hidden="true"><i></i><i></i></div>
+<label for="goal">Monthly savings goal <strong id="saving">€150</strong></label>
+<input id="goal" type="range" min="0" max="600" step="25" value="150">
+<div class="ends"><span>€0</span><span>€600</span></div>
+</div>
+<div><div class="eyebrow">Monthly plan</div>
+<h2>Make room<br>for more.</h2>
+<p>Imagine you have €600 left after bills and budgets. Move the slider to see how saving more changes your month.</p>
+<button class="try">What if I saved €100 more? <span aria-hidden="true">↗</span></button>
+</div>
+</section>
 <section class="questions wrap" id="faq">
 <h2>Good<br> questions<em>.</em>
 </h2>
@@ -281,14 +318,24 @@
 </div>
 </section>
 <section class="last wrap">
-<img src="img/home-icon.png" alt="">
-<h2>See what’s left.</h2>
-<p>Get an email when Spends lands on iPhone.</p>
-<a class="btn" href="mailto:hello@spends.nl?subject=Spends%20waitlist">Join the waitlist ↗</a>
+<svg class="wink" viewBox="0 0 1024 1024" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<rect width="1024" height="1024" rx="230" fill="#ffba28"/>
+<rect class="eye" x="218" y="315" width="290" height="96" rx="48" fill="#111113"/>
+<path d="M301.988 579.98 A250 250 0 0 0 726.012 579.98" fill="none" stroke="#111113" stroke-width="96" stroke-linecap="round"/>
+<g transform="translate(704 363)"><path class="spark" d="M0 -112 C19 -112 34 -98 34 -78 L35 -52 Q35 -35 52 -35 L78 -34 C98 -34 112 -19 112 0 C112 19 98 34 78 34 L52 35 Q35 35 35 52 L34 78 C34 98 19 112 0 112 C-19 112 -34 98 -34 78 L-35 52 Q-35 35 -52 35 L-78 34 C-98 34 -112 19 -112 0 C-112 -19 -98 -34 -78 -34 L-52 -35 Q-35 -35 -35 -52 L-34 -78 C-34 -98 -19 -112 0 -112Z" fill="#e83908"/></g>
+</svg>
+<h2>Ready to get a grip?</h2>
+<p>your money. in a wink.</p>
+<a class="btn" href="mailto:hello@spends.nl?subject=Spends%20waitlist&amp;body=Please%20let%20me%20know%20when%20Spends%20is%20available%20on%20iPhone.">Join the waitlist ↗</a>
 </section>
 </main>
 <footer class="wrap">
-<a class="logo" href="#home">spends<em>.</em>
+<a class="logo" href="#pin"><svg class="wink" viewBox="0 0 1024 1024" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<rect width="1024" height="1024" rx="230" fill="#ffba28"/>
+<rect class="eye" x="218" y="315" width="290" height="96" rx="48" fill="#111113"/>
+<path d="M301.988 579.98 A250 250 0 0 0 726.012 579.98" fill="none" stroke="#111113" stroke-width="96" stroke-linecap="round"/>
+<g transform="translate(704 363)"><path class="spark" d="M0 -112 C19 -112 34 -98 34 -78 L35 -52 Q35 -35 52 -35 L78 -34 C98 -34 112 -19 112 0 C112 19 98 34 78 34 L52 35 Q35 35 35 52 L34 78 C34 98 19 112 0 112 C-19 112 -34 98 -34 78 L-35 52 Q-35 35 -52 35 L-78 34 C-98 34 -112 19 -112 0 C-112 -19 -98 -34 -78 -34 L-52 -35 Q-35 -35 -35 -52 L-34 -78 C-34 -98 -19 -112 0 -112Z" fill="#e83908"/></g>
+</svg>spends<em>.</em>
 </a>
 <div class="row">
 <a href="https://spends.nl/privacy.html">Privacy</a>

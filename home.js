@@ -1,16 +1,126 @@
 const $=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const moon=document.querySelector('.switch').innerHTML;let dark=false;
 function toggleTheme(b){dark=!dark;document.querySelector('.phone').classList.toggle('dim',dark);const img=$('#screen');if(!reduce)img.animate([{opacity:.95},{opacity:.44},{opacity:1}],{duration:380});img.src=dark?'img/home-dark.jpg':'img/home-dashboard.png';b.setAttribute('aria-label',dark?'Show light dashboard':'Show dark dashboard');b.innerHTML=dark?'☀':moon}
-const demo=[['Just say it.',$('#desc').textContent,'Try saying','“Coffee at Bean Room for €4.50”','☕️','Coffee','Bean Room','4,50'],['One tap.','Pay with Apple Pay and Spends logs the purchase for you.','Apple Pay','Corner Market','🛒','Groceries','Corner Market','24,00'],['Type it in.','Start with a name. Spends suggests a category as you type. You can always change it.','Description','Five Guys','🍔','Eating out','Five Guys','12,50']];
-let index=0,active=false,timer,typing;
-function play(){clearTimeout(timer);clearInterval(typing);const d=demo[index];$("#phrase").textContent=d[3];if(!reduce&&index===2){let i=0;$("#phrase").textContent="";typing=setInterval(()=>{$("#phrase").textContent=d[3].slice(0,++i);if(i>=d[3].length)clearInterval(typing)},76)}$('#result').style.opacity=0;active=true;waveStatic();$('#state').textContent=['Listening','Payment received','Typing'][index];timer=setTimeout(()=>{active=false;waveStatic();$('#state').textContent=d[2];$('#result').style.opacity=1;$('#result').innerHTML='<div class="ticket pop"><span class="emoji">'+d[4]+'</span><div><small>'+d[5]+'</small>'+d[6]+'</div><b>−€ '+d[7]+'</b></div>'},reduce?0:850)}
-document.querySelectorAll('.tabs button').forEach((b,i,a)=>b.onclick=()=>{index=i;a.forEach(c=>c.setAttribute('aria-pressed',c===b));if(!reduce)for(const e of [$('#line'),$('#desc'),$('.island')])e.animate([{opacity:.25,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:340});$('#line').textContent=demo[i][0];$('#desc').textContent=demo[i][1];$('#phrase').textContent=demo[i][3];play()});
-let ctx=$('canvas').getContext('2d'),visible=true;function waveStatic(){if(reduce||!visible)wave(0,true)}
-function wave(t,single){ctx.clearRect(0,0,920,180);if(index===1){ctx.lineWidth=10;ctx.lineCap='round';for(let i=0;i<4;i++){ctx.beginPath();ctx.strokeStyle='rgba(255,136,68,'+(active&&!reduce?.6+.39*Math.sin(t/120-i):1)+')';ctx.arc(390,90,25+i*24,-.71,.71);ctx.stroke()}}else if(index===2){ctx.font='bold 54px Round';ctx.textAlign='center';ctx.fillStyle='#ff8b55';ctx.fillText('€ 12,50'+(active?'|':''),460,108)}else for(let i=0;i<100;i++){let x=i/100,f=Math.exp(-18*(x-.5)**2),v=(reduce?0:t/540)+x*14,h=2+f*(active?72:46)*(.24+.76*Math.abs(Math.sin(v)*Math.cos(1.7*v)));ctx.fillStyle='rgba(255,'+Math.round(115+115*Math.abs(Math.cos(v*.5)))+',85,'+(.18+f*.81)+')';ctx.beginPath();ctx.roundRect(60+i*8,90-h,4,h*2,2);ctx.fill()}if(!reduce&&visible&&!single)requestAnimationFrame(wave)}
-new IntersectionObserver(([e])=>{visible=e.isIntersecting;wave(0)}).observe($('canvas'));
-play();const data=[['🍟','Eating out',130,110,'#ffa77c'],['🛍️','Shopping',96,null,'#eeeef1'],['🛒','Groceries',84,100,'#88f8b1'],['☕️','Coffee',48,null,'#eeeef1'],['🎬','Cinema',35,null,'#eeeef1']];
+const examples=[
+ ['Just say it.', $('#desc').textContent,'“Coffee at Bean Room for €4.50”','☕️','Coffee','Bean Room','4,50'],
+ ['One tap.', 'Pay with Apple Pay and Spends logs the purchase for you.', 'Corner Market','🛒','Groceries','Corner Market','24,00'],
+ ['Type it in.', 'Start with a name. Spends suggests a category as you type. You can always change it.', 'Five Guys','🍔','Eating out','Five Guys','12,50']
+];
+const stage=$('.stage'), ctx=$('canvas').getContext('2d');
+let method=0, frame, reveal;
+function play(){
+  cancelAnimationFrame(frame);
+  clearTimeout(reveal);
+  $('#recognized').replaceChildren();
+  const start=performance.now(), example=examples[method], duration=[2050,920,1120][method];
+  const result=$('#result'), state=$('#state'), phrase=$('#phrase');
+  result.replaceChildren();
+  stage.classList.remove('listening','thinking','matched','logged');
+  if(!method) stage.classList.add('listening');
+  state.textContent=['Listening','Apple Pay','Description'][method];
+  function animate(now){
+    const t=reduce?duration:Math.min(duration,now-start);
+    const progress=t/duration;
+    ctx.clearRect(0,0,920,180);
+    if(method===0){
+      const think=Math.max(0,(progress-.65)/.35);
+      stage.classList.toggle('thinking',think>0 && think<1);
+      if(think>0) state.textContent='Recognising';
+      for(let i=0;i<51;i++){
+        const x=i/50, envelope=Math.sin(Math.PI*x)**2;
+        const wave=4*envelope*Math.sin(13*x-t/168)*Math.cos(6*x+t/350);
+        for(let j=-6;j<=6;j++){
+          const peak=Math.exp(-((j-wave)**2)*1.3);
+          ctx.fillStyle=peak>.35?'rgba(255,123,59,'+(.55+.45*peak)+')':'rgba(224,225,230,'+(.16+.27*envelope)+')';
+          ctx.beginPath();
+          ctx.arc(460+(x-.5)*800*(1-.83*think),90+j*13*(1-.67*think),3.7+peak*2,0,Math.PI*2);
+          ctx.fill();
+        }
+      }
+    }else if(method===1){
+      for(let i=0;i<4;i++){
+        ctx.lineWidth=10;ctx.lineCap='round';ctx.strokeStyle=progress*5>i?'#ff8b55':'#333';
+        ctx.beginPath();ctx.arc(390,90,25+i*24,-.71,.71);ctx.stroke();
+      }
+    }else{
+      ctx.font='bold 54px Round';ctx.textAlign='center';ctx.fillStyle='#ff8b55';
+      ctx.fillText('€ 12,50'+(progress<1?'|':''),460,108);
+    }
+    const count=Math.ceil(example[2].length*Math.min(1,progress*1.6));
+    phrase.textContent=method===1?example[2]:example[2].slice(0,count);
+    if(progress<1){frame=requestAnimationFrame(animate);return}
+    stage.classList.remove('thinking','listening');
+    state.textContent=['Recognised','Payment received','Description'][method];
+    if(!method){
+      ctx.clearRect(0,0,920,180);
+      $('#recognized').innerHTML='<span>'+example[3]+'</span><strong>'+example[5]+'</strong><b>−€ '+example[6]+'</b>';
+      stage.classList.add('matched');
+    }
+    function showEntry(){
+      if(!method) stage.classList.add('logged');
+      result.innerHTML='<div class="ticket"><span class="emoji">'+example[3]+'</span><div><small>'+example[4]+'</small>'+example[5]+'</div><b>−€ '+example[6]+'</b></div>';
+    }
+    if(!method&&!reduce) reveal=setTimeout(showEntry,720);
+    else showEntry();
+  }
+  animate(start);
+}
+$('.play').onclick=play;
+function choose(selector,callback){
+  const buttons=document.querySelectorAll(selector+' button');
+  buttons.forEach((button,i)=>button.onclick=()=>{
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    callback(i);
+  });
+}
+choose('.methods',i=>{
+  method=i;
+  $('#line').textContent=examples[i][0];
+  $('#desc').textContent=examples[i][1];
+  play();
+});
+function onceVisible(el,fn,threshold=.45){
+  const observer=new IntersectionObserver(([entry])=>{
+    if(entry.isIntersecting){observer.disconnect();fn()}
+  },{threshold});
+  observer.observe(el);
+}
+onceVisible(stage,play);
+document.querySelectorAll('nav .wink,.last .wink').forEach(el=>onceVisible(el,()=>el.classList.add('once'),.8));
+
+function flip(el,text){
+  el.textContent=text;
+  if(!reduce)el.animate([{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:280});
+}
+choose('.periods',year=>{
+  let total=0;
+  document.querySelectorAll('[data-cost]').forEach(row=>{
+    const amount=Number(row.dataset.cost)*(year?12:1);
+    total+=amount;
+    flip(row.querySelector('b'),'€'+amount);
+  });
+  $('#period').textContent=year?'year':'month';
+  flip($('#grand'),'€'+total);
+});
+const goal=$('#goal'), more=$('.try');
+function preview(){
+  const value=Number(goal.value),left=Number(goal.max)-value;
+  goal.setAttribute('aria-valuetext','€'+value+' per month');
+  $('#saving').textContent='€'+value;
+  $('#left').textContent='€'+left;
+  $('.planner').style.setProperty('--saved',100*value/Number(goal.max)+'%');
+  more.firstChild.textContent=left>=100?'What if I saved €100 more? ':'Reset savings goal ';
+}
+goal.oninput=preview;
+more.onclick=()=>{
+  goal.value=Number(goal.value)+100<=Number(goal.max)?Number(goal.value)+100:150;
+  preview();
+  flip($('#left'),$('#left').textContent);
+};
+preview();
+const data=[['🍟','Eating out',130,110,'#ffa77c'],['🛍️','Shopping',96,null,'#eeeef1'],['🛒','Groceries',84,100,'#88f8b1'],['☕️','Coffee',48,null,'#eeeef1'],['🎬','Cinema',35,null,'#eeeef1']];
 data.forEach(([icon,name,value,limit,color],i)=>{let b=document.createElement('button');b.className='bar';b.style.cssText='height:'+(30+value*.53)+'%;background:'+color;b.innerHTML='<span>'+icon+'</span>'+value;b.setAttribute('aria-label',name+', €'+value+' spent');b.onclick=()=>{document.querySelectorAll('.bar').forEach(c=>c.setAttribute('aria-pressed',c===b));$('#readout').textContent=name+'　€'+(limit?Math.abs(limit-value)+(limit>=value?' left':' over budget'):value+' spent')};$('.bars').append(b);if(i===2)b.click()});
 if(!reduce){
- const io=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('in');e.target.classList.remove('wait');if(e.target.matches('.stage'))play();io.unobserve(e.target)}},{threshold:.26});
+ const io=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('in');e.target.classList.remove('wait');io.unobserve(e.target)}},{threshold:.26});
  document.querySelectorAll('.scene>div,.box,.questions>div,.questions h2,.last,.bars,.art,.profiles').forEach(e=>{e.classList.add(e.matches('.bars,.art,.profiles')?'wait':'rise');io.observe(e)})
 }

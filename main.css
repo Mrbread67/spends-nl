@@ -352,7 +352,7 @@ html[data-view=E] .hero .cut .phone{transform:translate3d(3.2%,21%,0) perspectiv
 html[data-view=E] #pin .hero .cut .phone{height:min(125.58%,67.6vw)}
 #pin .hero .cut{height:min(97%,57vw)}
 
-#pin .hero h1{width:100%;font-size:min(7vw,13.4vh);letter-spacing:-.06em}
+#pin .hero h1{width:100%;font-size:min(5.1vw,10vh);letter-spacing:-.06em}
 
 #pin .hero h1 span{width:calc(50% - min(22vh,14.4vw) - 3.2vw);text-align:right}
 
@@ -365,7 +365,7 @@ html[data-view=E] #pin .hero .cut .phone{height:min(125.58%,67.6vw)}
 @media(max-width:850px){
 #pin nav .row{gap:10px}
 
-#pin .hero h1{font-size:min(11vw,62px);letter-spacing:-.06em;margin:15px auto 28px}
+#pin .hero h1{font-size:min(8.1vw,56px);letter-spacing:-.06em;margin:15px auto 28px}
 
 #pin .tag{text-wrap:balance;max-width:430px;margin:0 auto;font-size:18px;padding:24px 20px}
 
@@ -390,3 +390,130 @@ html[data-view=E] .hero .cut .phone{transform:translate3d(3.4%,20.3%,0) perspect
 .chartPreview text{font:800 14px Round,system-ui;fill:var(--text);text-anchor:middle}
 
 .chartPreview .symbol{font:20px "Apple Color Emoji",system-ui}
+
+/* The same face in both themes. */
+.logo{display:inline-flex;align-items:center}
+.logo .wink{width:1.04em;margin-right:.24em}
+.wink{display:block;transform-origin:center}
+.wink .eye,.wink .spark{transform-box:fill-box;transform-origin:center}
+.last .wink{width:clamp(104px,11vw,152px);margin:0 auto 34px}
+.last p{font-size:clamp(23px,3vw,34px);font-weight:900;letter-spacing:-.045em}
+.last h2{font-size:clamp(46px,6.2vw,86px);text-wrap:balance}
+.last{background:#ff743e}
+.money svg{width:.42em;height:.42em;margin-right:.13em;vertical-align:.14em}
+.stage{position:relative;isolation:isolate}
+.stage:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 105%,#ffb97999,transparent 58%);opacity:0}
+.island{transition:transform .48s cubic-bezier(.2,.8,.2,1), border-radius .4s}
+.thinking .island{border-radius:100px;transform:scale(.76)}
+#result .ticket{position:relative;overflow:hidden}
+#result .ticket:before{position:absolute;inset:0;content:'';background:linear-gradient(107deg,#ff723e,#ffb536,#ffe7c0,#ff886b);pointer-events:none}
+#sharing .profiles span{background:#171719;color:white}
+#sharing .profiles span:nth-child(2){background:#ffba28;color:#111;z-index:1}
+#sharing .profiles span:last-child{background:#e2e2e7;color:#111}
+#sharing .ticket .emoji{background:#f4f4f6}
+.ledger,.planner{padding:clamp(24px,3vw,44px);border-radius:44px;background:#f4f4f6;text-align:center}
+.ledger small,.planner small{font-size:16px;font-weight:600;color:#626267}
+.sum strong,.planner output{display:block;font-size:clamp(46px,5vw,70px);font-weight:900;letter-spacing:-.06em;line-height:1.15}
+.ledger .ticket{margin-top:12px;text-align:left;padding:14px 18px}
+.ledger .ticket small{margin:4px 0 0}
+.ledger .sum{margin-bottom:24px}
+#plan{border-block:1px solid #eaeaec;grid-template-columns:1.14fr 1fr}
+.planner{background:#151516;color:white;--saved:25%}
+.planner small,.ends{color:#c3c3ca}
+.planner output{margin:6px 0 28px}
+.allocation{height:44px;display:flex;gap:4px;margin-bottom:36px}
+.allocation i{border-radius:14px;background:#ffba28;width:var(--saved);transition:width .25s}
+.allocation i+ i{background:#fff;flex:1}
+.planner label,.ends{display:flex;align-items:center;justify-content:space-between}
+.planner label{font-weight:900;letter-spacing:-.03em}
+.planner label strong{color:#ffba28;font-size:24px}
+.ends{font-size:15px}
+.planner input{display:block;width:100%;margin:12px 0 0;height:44px;cursor:pointer;accent-color:#ffba28}
+.try{font-weight:900;display:flex;align-items:center;gap:12px;text-align:left}
+.try span{padding:7px 13px;border-radius:50%;background:#b4dd4c;color:#182405;font-size:21px}
+@media(max-width:850px){
+ #plan{grid-template-columns:1fr}
+ .planner{grid-row:2}
+ .ledger,.planner{border-radius:32px}
+ .ledger .ticket{padding:13px}
+ .ledger small{font-size:13px}
+ .stage .ticket{font-size:15px}
+ .island strong{font-size:18px}
+ .planner label{font-size:16px}
+ .last{padding:56px 18px}
+ .last h2{font-size:clamp(38px,9vw,54px)}
+}
+@media(max-width:400px){
+ #pin nav .row{gap:6px}
+ .tabs button{padding:12px 10px}
+ footer{flex-direction:column;gap:24px}
+ .ticket,.box .ticket{font-size:14px}
+ .box{padding:22px}
+ #applepay .ticket,#sharing .ticket{padding:12px 9px;gap:7px}
+}
+@media(max-width:360px){
+ #pin .btn{padding:11px 9px}
+ #pin .logo{font-size:22px}
+ .box .emoji{width:34px;height:34px;font-size:18px}
+ .stage .ticket{font-size:14px}
+ .tabs{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .wink.once{animation:nod 1s both}
+ .wink.once .eye{animation:blink .65s both}
+ .wink.once .spark{animation:pulse .91s both}
+ @keyframes nod{0%,53%,100%{transform:none}69%,78%{transform:rotate(-4deg)}}
+ @keyframes blink{0%,82%{transform:scale(.676,2.04);rx:100%}100%{transform:none}}
+ @keyframes pulse{0%,59%,100%{transform:none}71.4%{transform:scale(1.06)}}
+ .stage.listening:before{animation:warm 1.8s both}
+ @keyframes warm{45%{opacity:1}100%{opacity:0;transform:translateY(-60%)}}
+ #result .ticket:before{animation:aurora .72s both}
+ @keyframes aurora{0%{opacity:0}32%{opacity:1}100%{opacity:0;transform:translateX(40%)}}
+ #result .emoji{animation:found .53s .12s both}
+ @keyframes found{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12)}100%{transform:none;opacity:1}}
+ #applepay .art.in .ticket{animation:appear .56s .48s both}
+ #sharing .art.in .ticket{animation:appear .64s .22s both}
+ #sharing .art.in .ticket:last-child{animation-delay:.4s}
+ .ledger.in .ticket{animation:appear .54s .25s both}
+ .ledger.in .ticket:nth-child(3){animation-delay:.4s}
+ .ledger.in .ticket:last-child{animation-delay:.55s}
+}
+@media(prefers-reduced-motion:reduce){#result .ticket:before{display:none}}
+.island{position:relative}
+#recognized{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px}
+#recognized span{font-size:clamp(28px,3vw,42px);position:absolute;left:50%;transform:translateX(-50%)}
+#recognized strong{font-size:clamp(16px,1.55vw,24px);padding:0 0 0 13%;min-height:0}
+#recognized b{font-size:clamp(15px,1.45vw,22px);white-space:nowrap}
+.matched #recognized span{left:16%}
+.matched .island{border-radius:100px}
+.matched .island small{position:relative;top:-3px}
+.matched #phrase{font-size:15px;color:#c5c5ce;font-weight:600;min-height:0;line-height:1.55}
+@media(min-width:851px) and (max-width:1070px){
+ .stage{padding:5%}
+ .stage .ticket,.box .ticket{font-size:16px;gap:8px;padding:13px}
+}
+@media(max-width:850px){
+ .stage #phrase{min-height:42px}
+ .stage .island{border-radius:40px}
+ .stage #recognized{gap:7px}
+ .stage #recognized span{left:14%}
+ .stage #phrase{font-size:16px}
+ .stage.matched #phrase{font-size:14px}
+ .bars{margin-top:20px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .matched #recognized span{animation:land .74s cubic-bezier(.3,.8,.2,1) both}
+ .matched #recognized strong,.matched #recognized b{animation:appear .38s .39s both}
+ @keyframes land{0%{left:50%;transform:translateX(-50%) scale(.12)}32%{transform:translateX(-50%) scale(1.13)}43%{left:50%;transform:translateX(-50%) scale(1)}}
+}
+/* Hand the amount off to the row once, retaining the spoken phrase. */
+.stage.logged .island{border-radius:44px}
+.stage.logged #phrase{font-size:clamp(17px,1.65vw,24px);transform:translateY(-42px);line-height:1.2}
+.stage.logged #recognized{visibility:hidden}
+.stage.logged #state{position:absolute;left:0;right:0;top:24%;color:#ffb552}
+.stage .island #state{display:block;min-height:22px}
+.stage.logged .island{padding-top:47px}
+@media(prefers-reduced-motion:no-preference){
+ .stage.logged #phrase{animation:spoken .38s both}
+ @keyframes spoken{from{opacity:0;transform:translateY(-24px)}}
+}
